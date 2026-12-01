@@ -12,22 +12,77 @@
 
 <body>
 
-    <div class="container">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-links">
+            <a href="../index.html">
+                <div class="homepage-icon">
+                    <img class="homepage-icon-img" fetchpriority="high" loading="eager">
+                </div>
+            </a>
+            <a href="Pages/journal.html">Journal</a>
+            <a href="Pages/goals.html">Goals</a>
+            <a href="Pages/tips.html">Tips</a>
+            <a href="Pages/calculation.html">Calculation</a>
+        </div>
 
-        <!-- Navigation Bar -->
-        <nav>
-            <ul class="navbar">
-                <li>
-                    <a href="../index.html">
-                        <div class="homepage-icon"></div>
-                    </a>
-                </li>
-                <li><a href="journal.html">Journal</a></li>
-                <li><a href="goals.html">Goals</a></li>
-                <li><a href="tips.html">Tips</a></li>
-                <li><a href="calculation.html">Calculation</a></li>
-            </ul>
-        </nav>
+        <div class="nav-tools">
+            <div class="nav-tool-anchor">
+                <button class="nav-tool-button" id="theme-picker">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22a1 1 0 010-20 10 9 0 0110 9 5 5 0 01-5 5h-2.25a1.75 1.75 0 00-1.4 2.8l.3.4a1.75 1.75 0 01-1.4 2.8z"/>
+                        <circle cx="13.5" cy="6.5" r="0.5" fill="currentColor"/>
+                        <circle cx="17.5" cy="10.5" r="0.5" fill="currentColor"/>
+                        <circle cx="6.5" cy="12.5" r="0.5" fill="currentColor"/>
+                        <circle cx="8.5" cy="7.5" r="0.5" fill="currentColor"/>
+                    </svg>
+                </button>
+
+                <div class="theme-picker-panel">
+                    <div class="theme-picker-header">
+                        <span class="theme-picker-title">THEME COLOR</span>
+                        <button class="theme-picker-reset" onclick="resetThemeColor();">Reset</button>
+                    </div>
+
+                    <div class="theme-swatch-grid">
+                        <button class="theme-swatch" style="--swatch-hue: 0;"></button>
+                        <button class="theme-swatch" style="--swatch-hue: 30;"></button>
+                        <button class="theme-swatch" style="--swatch-hue: 60;"></button>
+                        <button class="theme-swatch" style="--swatch-hue: 90;"></button>
+                        <button class="theme-swatch" style="--swatch-hue: 120;"></button>
+                        <button class="theme-swatch" style="--swatch-hue: 150;"></button>
+                        <button class="theme-swatch" style="--swatch-hue: 180;"></button>
+                        <button class="theme-swatch" style="--swatch-hue: 210;"></button>
+                        <button class="theme-swatch" style="--swatch-hue: 240;"></button>
+                        <button class="theme-swatch" style="--swatch-hue: 270;"></button>
+                        <button class="theme-swatch" style="--swatch-hue: 300;"></button>
+                        <button class="theme-swatch" style="--swatch-hue: 330;"></button>
+                    </div>
+
+                    <input class="theme-slider" type="range" id="hue-slider" min="0" max="360" step="1"
+                    oninput="updateThemeColor({ hue: Number(this.value) });"
+                    onchange="saveThemeConfig();">
+
+                    <input class="theme-slider" type="range" id="saturation-slider" min="0" max="1" step="0.01"
+                    oninput="updateThemeColor({ saturation: Number(this.value) });"
+                    onchange="saveThemeConfig();">
+                </div>
+            </div>
+
+            <button class="nav-tool-button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 
+                    2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 
+                    2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container">
 
         <!-- Banner Image & Page Title -->
         <img class="banner" style="object-position: 0 70%;" src="../Images/Banners/Journal_Banner.jpg">

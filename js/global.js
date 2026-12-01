@@ -138,3 +138,146 @@ document.addEventListener("click", function(event) { // Start the loading screen
 });
 
 window.addEventListener("load", fadeOutLoadingScreen); // When page is loaded, remove the loading screen
+
+//----------------------------------------//
+//           Theme Color Picker           //
+//----------------------------------------//
+const themePickerButton = document.getElementById("theme-picker");
+const themePickerPanel = document.querySelector(".theme-picker-panel");
+const themeResetButton = document.querySelector(".theme-picker-reset");
+const themeSwatches = document.querySelectorAll(".theme-swatch");
+const hueSlider = document.getElementById("hue-slider");
+const saturationSlider = document.getElementById("saturation-slider");
+
+const profilePicture = document.querySelector(".profile-picture");
+const profileBanner = document.querySelector(".profile-banner-img");
+const homepageIcon = document.querySelector(".homepage-icon-img");
+const profileCounter = document.querySelector(".profile-counter");
+
+const profileThemes = { // Theme Configuration for different profiles
+    Yoimiya: {
+        themeHue: 30,
+        themeSaturation: 1,
+        pfp: "Images/pfps/Yoimiya_pfp.png",
+        banner: "Images/Banners/Yoimiya_Profile_Banner.jpg"
+    },
+    SilverWolf: {
+        themeHue: 242,
+        themeSaturation: 1,
+        pfp: "Images/pfps/SilverWolf_pfp.png",
+        banner: "Images/Banners/SilverWolf_Profile_Banner.jpg"
+    }
+};
+
+const profileNames = Object.keys(profileThemes);
+
+const defaultProfile = profileNames.at(0);
+const defaultTheme = profileThemes[defaultProfile];
+const defaultThemeConfig = {
+    profile: defaultProfile,
+    themeHue: defaultTheme.themeHue,
+    themeSaturation: defaultTheme.themeSaturation
+}
+
+let themeConfig = getSavedThemeConfig();
+
+function loadTheme() { // Apply saved theme on load
+    updateProfile(getCurrentProfileConfig());
+    updateThemeColor({ hue: themeConfig.themeHue, saturation: themeConfig.themeSaturation});
+}
+
+function getSavedThemeConfig() { // Return the saved theme configuration data or default theme if none saved
+    const savedThemeConfig = localStorage.getItem("themeConfiguration");
+
+    try {
+        return savedThemeConfig ? JSON.parse(savedThemeConfig) : { ...defaultThemeConfig };
+    } catch (error) {
+        return { ...defaultThemeConfig };
+    }
+}
+
+function updateThemeColor({ hue = themeConfig.themeHue, saturation = themeConfig.themeSaturation}) { // Updates and applies the theme's color
+    const root = document.documentElement;
+    const defaultHue = profileThemes[themeConfig.profile].themeHue;
+    const defaultSaturation = profileThemes[themeConfig.profile].themeSaturation;
+
+    if (typeof hue === "number" && hue >= 0 && hue <= 360) {
+        root.style.setProperty("--accent-hue", hue);
+        syncThemeSlider(hueSlider, hue);
+        themeConfig.themeHue = hue;
+    }
+
+    if (typeof saturation === "number" && saturation >=0 && saturation <= 1) {
+        root.style.setProperty("--accent-saturation", saturation);
+        syncThemeSlider(saturationSlider, saturation);
+        themeConfig.themeSaturation = saturation;
+    }
+
+    themeResetButton.toggleAttribute("disabled", hue === defaultHue && saturation === defaultSaturation);
+
+    showMatchingSwatch();
+};
+
+function showMatchingSwatch() {
+    const currentHue = Number(getComputedStyle(document.documentElement).getPropertyValue("--accent-hue"));
+
+    themeSwatches.forEach(swatch => {
+        const swatchHue = Number(getComputedStyle(swatch).getPropertyValue("--swatch-hue"));
+        swatch.classList.toggle("current", swatchHue === currentHue);
+    });
+}
+
+function syncThemeSlider(slider, themeValue) { // Syncs the slider value to the current theme color
+    slider.value = themeValue;
+}
+
+function getCurrentProfileConfig() { // Return the current profile's configuration data
+    return profileThemes[themeConfig.profile];
+}
+
+function updateProfile(profile) { // Update the profile images
+    if (profilePicture) profilePicture.src = profile.pfp;
+    if (profileBanner) profileBanner.src = profile.banner;
+    if (homepageIcon) homepageIcon.src = profile.pfp;
+
+    const currentProfileIndex = profileNames.indexOf(themeConfig.profile) + 1;
+    const totalProfiles = profileNames.length;
+    if (profileCounter) profileCounter.textContent = `${currentProfileIndex} / ${totalProfiles}`;
+}
+
+function changeProfile(direction) { // Change active displayed profile
+    const currentProfileIndex = profileNames.indexOf(themeConfig.profile);
+    const nextProfileIndex = (currentProfileIndex + direction + profileNames.length) % profileNames.length;
+    themeConfig.profile = profileNames[nextProfileIndex];
+    const profile = getCurrentProfileConfig();
+
+    updateProfile(profile);
+    updateThemeColor({ hue: profile.themeHue, saturation: profile.themeSaturation});
+    saveThemeConfig();
+}
+
+function resetThemeColor() { // Reset theme color to current profile's default
+    const profile = getCurrentProfileConfig();
+    updateThemeColor({ hue: profile.themeHue, saturation: profile.themeSaturation});
+    saveThemeConfig();
+}
+
+function saveThemeConfig() { // Save theme configuration data
+    localStorage.setItem("themeConfiguration", JSON.stringify(themeConfig));
+}
+
+// Apply theme on load
+loadTheme();
+
+themePickerButton.addEventListener("click", () => {
+    themePickerPanel.classList.toggle("active");
+});
+
+themeSwatches.forEach(swatch => {
+    const swatchHue = Number(getComputedStyle(swatch).getPropertyValue("--swatch-hue"));
+
+    swatch.addEventListener("click", () => {
+        updateThemeColor({ hue: swatchHue });
+        saveThemeConfig();
+    })
+});

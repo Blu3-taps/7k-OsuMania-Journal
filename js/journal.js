@@ -190,19 +190,24 @@ const weeks = [];
 const performancePoints = [];
 const lowerStarRatings = [];
 const upperStarRatings = [];
+const globalRankings = [];
+
+const chartData = {
+    week: { dataTarget: ".week-title", dataType: "week", dataUnit: String, dataList: weeks},
+    pp: { dataTarget: ".week-stat.pp", dataType: "pp", dataUnit: Number, dataList: performancePoints},
+    lowerSR: { dataTarget: ".week-stat.SR", dataType: "lower", dataUnit: Number, dataList: lowerStarRatings},
+    upperSR: { dataTarget: ".week-stat.SR", dataType: "upper", dataUnit: Number, dataList: upperStarRatings},
+    globalRank: { dataTarget: ".week-stat.rank", dataType: "rank", dataUnit: Number, dataList: globalRankings}
+}
 
 let activeChart = null; // The current chart being displayed
 
 weekHeaders.forEach(header => {
-    const week = header.querySelector(".week-title").dataset.week;
-    const pp = Number(header.querySelector(".week-stat.pp").dataset.pp);
-    const lowerSR = Number(header.querySelector(".week-stat.SR").dataset.lower);
-    const upperSR = Number(header.querySelector(".week-stat.SR").dataset.upper);
-
-    weeks.push(week);
-    performancePoints.push(pp);
-    lowerStarRatings.push(lowerSR);
-    upperStarRatings.push(upperSR);
+    Object.values(chartData).forEach(data => {
+        const dataValue = header.querySelector(data.dataTarget)?.dataset[data.dataType];
+        const checkedDataValue = dataValue ? data.dataUnit(dataValue) : null;
+        data.dataList.push(checkedDataValue);
+    })
 })
 
 const legendConfig = { // Axis label style
@@ -297,6 +302,38 @@ const starRangeChart = { // Configuration for Star Range Chart
         }
     }
 
+const rankChart = { // Configuration for Global Rank Chart
+        type: "line",
+
+        data: {
+            labels: weeks,
+            datasets: [{
+                label: "Global Rank",
+                data: globalRankings,
+                fill: false,
+                backgroundColor: "transparent",
+                borderColor: "rgba(255, 204, 112, 0.8)"
+            }]
+        },
+
+        options: {
+            responsive: true,
+
+            animation: {duration: 500},
+
+            plugins: {
+                legend: legendConfig,
+                tooltip: tooltipConfig
+            },
+
+            scales: {
+                x: axisConfig,
+                y: {...axisConfig, reverse: true}
+            }
+
+        }
+    }
+
 function switchChart(type) { // Changes the chart according to the type selected
     if (activeChart) {
         activeChart.destroy();
@@ -313,6 +350,9 @@ function switchChart(type) { // Changes the chart according to the type selected
 
     } else if (type == "sr") {
         activeChart = new Chart(chart, starRangeChart);
+
+    } else if (type == "rank") {
+        activeChart = new Chart(chart, rankChart);
 
     }
 }

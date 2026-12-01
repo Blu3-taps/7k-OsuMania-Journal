@@ -2,6 +2,15 @@
         GLOBAL VARIABLES 
 ============================= */
 :root {
+    --accent-hue: 30;
+    --accent-saturation: 1;
+    --accent-color: hsl(var(--accent-hue) calc(var(--accent-saturation) * 50%) 50%);
+    --accent-dark: hsl(var(--accent-hue) calc(var(--accent-saturation) * 40%) 40%);
+    --accent-darker: hsl(var(--accent-hue) calc(var(--accent-saturation) * 30%) 30%);
+    --accent-light: hsl(var(--accent-hue) calc(var(--accent-saturation) * 65%) 65%);
+    --accent-lighter: hsl(var(--accent-hue) calc(var(--accent-saturation) * 80%) 80%);
+    --accent-background: hsl(var(--accent-hue) calc(var(--accent-saturation) * 10%) 10%);
+
     --pp: rgb(161, 116, 136);
     --quantity: rgb(163, 143, 152);
     --contrast: rgb(180, 140, 255);
@@ -30,13 +39,18 @@
     font-style: italic;
 }
 
+@media (max-width: 768px) {
+    .container {
+        width: 100%;
+    }
+}
+
 /* ============================
         MAIN PAGE SETUP 
 ============================= */
 html, body { /* Main configuration for the background */
-    height: 100%;
     margin: 0;
-    background: url("../Images/Background.png");
+    background: var(--accent-background);
     background-size: cover;
     background-attachment: fixed;
     color: rgb(220, 220, 220);
@@ -99,8 +113,8 @@ mark {
 }
 
 ::selection { /* Changes the color of selection highlight */
-    background: rgba(93, 169, 255, 0.5);
-    color: rgb(194, 222, 255);
+    background: hsl(from var(--accent-dark) h s l / 0.5);
+    color: var(--accent-lighter);
 }
 
 code {
@@ -110,8 +124,22 @@ code {
 }
 
 button {
+    padding: 0;
     cursor: pointer;
     font-family: inherit;
+    background: none;
+    border: none;
+}
+
+input {
+    appearance: none;
+    border: none;
+    outline: none;
+    padding: 0;
+    margin: 0;
+    background: none;
+    font-family: inherit;
+    box-sizing: border-box;
 }
 
 iframe {
@@ -214,8 +242,8 @@ iframe {
 .container { /* Creates a centered container on the page for content */
     width: 75%;
     max-width: 1000px;
-    min-width: 750px;
-    min-height: 100%;
+    
+    min-height: 100vh;
     margin: 0 auto;
     padding-bottom: 50px;
     background: rgba(30, 30, 30, 0.9);
@@ -228,62 +256,214 @@ iframe {
         NAVIGATION BAR
 ============================= */
 
-.navbar { /* Creates the Navigation Bar's box & organizes items inside */
+.navbar { /* The Navigation Bar */
     display: flex;
-    justify-content: space-evenly;
-    align-items: center;
-    height: 75px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    background: rgb(206, 90, 97);
-    box-shadow: 0 0 10px inset rgba(0, 0, 0, 0.5);
-}
-
-.navbar a:not(:has([class])) { /* Applies Default design to items without a class */
-    position: relative;
-    color: white;
-    opacity: 0.75;
-    text-decoration: none;
-    font-size: 30px;
-    font-weight: 800;
-    transition: opacity 0.25s ease;
-}
-
-.navbar a:not(:has([class]))::after { /* Creates an underline for the items (initially hidden) */
-    content: "";
-    display: block;
-    position: absolute;
+    position: sticky;
+    justify-content: space-between;
+    align-items: stretch;
     width: 100%;
-    height: 4px;
-    left: 0;
-    top: 100%;
-    background: white;
-    border-radius: 99999px;
-    transform: scaleX(0);
-    transform-origin: center;
-    transition: transform 0.5s ease;
+    top: 0;
+    padding: 0.5rem 12.5%;
+    background: 
+        linear-gradient(to bottom, hsl(from var(--accent-light) h s l / 0.25), transparent 50% 100%),
+        var(--accent-darker);
+    border-bottom: 1.5px solid hsl(from var(--accent-lighter) h s l / 0.25);
+    box-sizing: border-box;
+    z-index: 9999;
 }
 
-.navbar a:not(:has([class])):hover { /* Applies Default hover effect to items without a class */
-    opacity: 1;
+.nav-links { /* Contains the navigation links */
+    display: flex;
+    justify-content: flex-start;
+    align-items: stretch;
 }
 
-.navbar a:not(:has([class])):hover::after { /* Creates an underline animation for the items */
-    transform: scaleX(1);
+.nav-links a:not(:has([class])) { /* Applies default design to navigation links without a class */
+    display: flex;
+    align-items: center;
+    padding: 0.5rem;
+    color: var(--accent-lighter);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 800;
+    transition: color 0.12s ease;
 }
 
-.homepage-icon { /* Creates the Icon for homepage (My pfp) */
+.nav-links a:not(:has([class])):hover { /* Applies Default hover effect to navigation links without a class */
+    color: white;
+}
+
+.homepage-icon { /* Creates the icon for homepage (My pfp) */
     display: block;
-    width: 50px;
+    width: 40px;
     aspect-ratio: 1 / 1;
-    background: url("../Images/Yoimiya_pfp.png") center no-repeat;
-    background-size: cover;
+    margin-right: 1rem;
+    border-radius: 50%;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.homepage-icon-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: inherit;
+}
+
+.homepage-icon:hover { /* Hover effect for homepage icon */
+    box-shadow: 0 0 0 2px white;
+}
+
+.homepage-icon:active { /* Shrink homepage icon slightly when pressed */
+    transform: scale(0.96);
+}
+
+.nav-tools { /* Conatins the navigation tools */
+    display: flex;
+    justify-content: flex-end;
+    align-items: stretch;
+    gap: 0.5rem;
+}
+
+.nav-tool-anchor { /* An anchor element for navigaton tools */
+    position: relative;
+}
+
+.nav-tool-button { /* Navigation tool button */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
+    color: var(--accent-lighter);
+    border-radius: 10px;
+    transition: background-color 0.25s ease;
+}
+
+.nav-tool-button:hover { /* Hover animation for navigaton tool */
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.theme-picker-panel { /* Drop down panel for theme picker */
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: absolute;
+    visibility: hidden;
+    opacity: 0;
+    top: 100%;
+    right: 0;
+    width: 250px;
+    height: max-content;
+    padding: 1rem;
+    background: var(--accent-background);
+    border: 1.5px solid hsl(from var(--accent-light) h s l / 0.5);
+    border-radius: 10px;
+    transition: visibility 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+}
+
+.theme-picker-panel.active { /* Active state for theme picker panel toggled by Javascript */
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0.5rem);
+}
+
+.theme-picker-header { /* The header for the theme picker panel */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+}
+
+.theme-picker-title { /* Title for the theme picker panel */
+    color: var(--accent-lighter);
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: default;
+}
+
+.theme-picker-reset { /* Reset to default theme button */
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.75rem;
+    font-weight: 700;
+    transition: color 0.25s ease;
+}
+
+.theme-picker-reset:disabled {
+    color: rgba(255, 255, 255, 0.4);
+    cursor: default;
+}
+
+.theme-picker-reset:not(:disabled):hover { /* Hover animation for reset button */
+    color: rgba(255, 255, 255, 1);
+}
+
+.theme-swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.5rem;
+}
+
+.theme-swatch {
+    aspect-ratio: 1 / 1;
+    background: hsl(var(--swatch-hue) calc(var(--accent-saturation) * 100%) 65%);
+    border-radius: 5px;
+    transition: transform 0.1s ease, box-shadow 0.25s ease;
+}
+
+.theme-swatch:hover {
+    transform: scale(1.06);
+}
+
+.theme-swatch.current {
+    box-shadow: 0 0 0 2px inset rgb(255, 255, 255), 0 0 0 3px inset rgba(0, 0, 0, 0.25);
+    transform: scale(1.12);
+}
+
+.theme-slider {
+    width: 100%;
+    height: 12px;
+    border-radius: 9999px;
+    background: black;
+    cursor: pointer;
+}
+
+#hue-slider {
+    background: linear-gradient(
+        to right,
+        hsl(0 100% 50%),
+        hsl(60 100% 50%),
+        hsl(120 100% 50%),
+        hsl(180 100% 50%),
+        hsl(240 100% 50%),
+        hsl(300 100% 50%),
+        hsl(360 100% 50%)
+    );
+}
+
+#saturation-slider {
+    background: linear-gradient(
+        to right,
+        hsl(var(--accent-hue) 0 50%),
+        hsl(var(--accent-hue) 100% 50%)
+    );
+}
+
+#hue-slider::-webkit-slider-thumb, #saturation-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    box-shadow: 0 0 0 3px inset rgb(255, 255, 255);
+    border: 1px solid rgb(0, 0, 0);
     border-radius: 50%;
 }
 
-.homepage-icon:hover { /* Hover effect for homepage Icon */
-    box-shadow: 0 0 0 3px white;
+#hue-slider::-webkit-slider-thumb {
+    background: hsl(var(--accent-hue) 100% 50%);
+}
+
+#saturation-slider::-webkit-slider-thumb {
+    background: hsl(var(--accent-hue) calc(var(--accent-saturation) * 100%) 50%);
 }
 
 /* ============================

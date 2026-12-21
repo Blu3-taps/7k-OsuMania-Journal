@@ -158,14 +158,14 @@ const profileThemes = { // Theme Configuration for different profiles
     Yoimiya: {
         themeHue: 30,
         themeSaturation: 1,
-        pfp: "Images/pfps/Yoimiya_pfp.png",
-        banner: "Images/Banners/Yoimiya_Profile_Banner.jpg"
+        pfp: "/Images/pfps/Yoimiya_pfp.png",
+        banner: "/Images/Banners/Yoimiya_Profile_Banner.jpg"
     },
     SilverWolf: {
         themeHue: 242,
         themeSaturation: 1,
-        pfp: "Images/pfps/SilverWolf_pfp.png",
-        banner: "Images/Banners/SilverWolf_Profile_Banner.jpg"
+        pfp: "/Images/pfps/SilverWolf_pfp.png",
+        banner: "/Images/Banners/SilverWolf_Profile_Banner.jpg"
     }
 };
 
@@ -236,9 +236,9 @@ function getCurrentProfileConfig() { // Return the current profile's configurati
 }
 
 function updateProfile(profile) { // Update the profile images
-    if (profilePicture) profilePicture.src = profile.pfp;
-    if (profileBanner) profileBanner.src = profile.banner;
-    if (homepageIcon) homepageIcon.src = profile.pfp;
+    if (profilePicture) profilePicture.src = BASE_PATH + profile.pfp;
+    if (profileBanner) profileBanner.src = BASE_PATH + profile.banner;
+    if (homepageIcon) homepageIcon.src = BASE_PATH + profile.pfp;
 
     const currentProfileIndex = profileNames.indexOf(themeConfig.profile) + 1;
     const totalProfiles = profileNames.length;

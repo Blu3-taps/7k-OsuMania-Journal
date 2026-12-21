@@ -139,14 +139,22 @@
 .profile-username { /* Creates the Profile Username */
     background: linear-gradient(
         to right,
-        rgb(255, 255, 255),
-        var(--accent-light)
+        var(--accent-lighter) 50%,
+        color-mix(in oklab, var(--accent-lighter), white 75%) 75%,
+        var(--accent-lighter) 100%
     );
+    background-size: 200% 100%;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 0 1px rgba(0, 0, 0, 1));
     font-size: 1.5rem;
     font-weight: 800;
+    animation: usernameGradientSweep 4s linear infinite;
+}
+
+@keyframes usernameGradientSweep { /* Creates the flowing gradient for the username */
+    0% { background-position: 0 center; }
+    80%, 100% { background-position: 200% center}
 }
 
 .profile-subtext { /* Creates text below Profile Username */

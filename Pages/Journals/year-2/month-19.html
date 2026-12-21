@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <title>7k Month 19</title>
+    <link rel="icon" type="image/png" href="../../../Images/Favicon.png">
+    <link rel="stylesheet" href="../../../css/global.css">
+    <link rel="stylesheet" href="../../../css/journal.css">
+</head>
+
+<body>
+    
+    <div class="container">
+
+        <!-- Navigation Bar -->
+        <nav>
+            <ul class="navbar">
+                <li>
+                    <a href="../../../index.html">
+                        <div class="homepage-icon"></div>
+                    </a>
+                </li>
+                <li><a href="../../journal.html">Journal</a></li>
+                <li><a href="../../goals.html">Goals</a></li>
+                <li><a href="../../tips.html">Tips</a></li>
+                <li><a href="../../calculation.html">Calculation</a></li>
+            </ul>
+        </nav>
+
+        <!-- Banner Image & Page Title -->
+        <img class="banner" style="object-position: 0 60%;" src="../../../Images/Banners/Nilou_Banner.jpg">
+        <div class="page-title">Osu!Mania 7k Month 19</div>
+
+        <!-- Back Button -->
+        <a class="back-button" href="index.html">Back⮌</a>
+
+        <!-- The Chart Selection Navigation Bar -->
+        <div class="chart-selector">
+            <button class="chart-type" onclick="switchChart('pp')">Total pp</button>
+            <button class="chart-type" onclick="switchChart('sr')">Star Range(★)</button>
+            <button class="chart-type" onclick="switchChart('rank')">Global Rank</button>
+        </div>
+
+        <!-- Chart Element -->
+        <div class="chart-container">
+            <canvas id="chart"></canvas>
+        </div>
+
+        <div class="divider"></div>
+
+        <!------------------------>
+        <!--   WEEK 79 ENTRIES  -->
+        <!------------------------>
+        <div class="week-header">
+            <div>
+                <p class="week-title" data-week="Week 79">Week 79</p>
+                <p class="week-subtitle">-</p>
+            </div>
+            <div class="week-stats-box">
+                <span class="week-stat pp" data-pp="5826">5,826pp (<span class="gain">+0pp</span>)</span>
+                <span class="week-stat SR" data-lower="4.6" data-upper="5.2">4.6★ ~ 5.2★</span>
+                <span class="week-stat rank" data-rank="29628">#29,628 (<span class="loss">-#188</span>)</span>
+            </div>
+        </div>
+
+        <!-- 21 December 2026 -->
+        <div class="callout no-data">
+            <p class="callout-title">21 December 2026</p>
+            <div class="thoughts">
+                <p>No Recording</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="../../../js/global.js"></script>
+    <script src="../../../js/chart.min.js"></script>
+    <script src="../../../js/journal.js"></script>
+</body>
+
+</html>
